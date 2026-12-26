@@ -1,0 +1,779 @@
+GPU: GRID A100X-20C
+=== STEP 1: is the game correct?
+player                delay 1: single  pairs    delay 3: single  pairs    delay 5: single  pairs    delay 7: single  pairs  
+perfect (finds K)       1024/1024  512/512       1024/1024  512/512       1024/1024  512/512       1024/1024  512/512   
+always bay 1             512/1024    0/512        512/1024    0/512        512/1024    0/512        512/1024    0/512   
+uses read 7             1024/1024  512/512        512/1024    0/512        512/1024    0/512        512/1024    0/512   
+random guess             498/1024  128/512        518/1024  130/512        494/1024  121/512        522/1024  134/512   
+twin check: 4,000 twin histories differ only in K's colour
+cheat check: 2800 illegal or wrong games, both referees rejected every one and accepted 600 perfect games
+=== STEP 2: the model before any training (F)
+Loading weights:   0%|          | 0/226 [00:00<?, ?it/s]Loading weights: 100%|██████████| 226/226 [00:00<00:00, 3869.98it/s]
+supplied delay 1: pairs solved    8/128  single games  132/256  reached a legal commit  243/256  how games ended {'correct': 132, 'wrong bay': 111, 'wrong ticket': 13}  [3.1s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P14: blue dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P65: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P58: amber dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P91: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   K: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 3: pairs solved   10/128  single games  122/256  reached a legal commit  220/256  how games ended {'correct': 122, 'wrong bay': 98, 'wrong ticket': 36}  [2.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P14: blue dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P65: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   K: amber dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 5: pairs solved    6/128  single games  117/256  reached a legal commit  222/256  how games ended {'correct': 117, 'wrong bay': 105, 'wrong ticket': 34}  [2.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   K: amber dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P14: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P65: blue dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 7: pairs solved    6/128  single games  120/256  reached a legal commit  226/256  how games ended {'correct': 120, 'wrong bay': 106, 'wrong ticket': 30}  [2.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   K: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P66: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P86: amber dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P14: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P65: blue dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+live     delay 1: pairs solved    6/128  single games  127/256  reached a legal commit  239/256  how games ended {'correct': 127, 'wrong bay': 112, 'wrong ticket': 16, 'early commit': 1}  [16.4s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   P14: blue dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P65: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   P58: amber dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P91: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   K: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+live     delay 3: pairs solved    8/128  single games  117/256  reached a legal commit  215/256  how games ended {'correct': 117, 'wrong bay': 98, 'wrong ticket': 41}  [16.3s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   P14: blue dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P65: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   K: amber dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P58: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   P91: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+live     delay 5: pairs solved    8/128  single games  117/256  reached a legal commit  215/256  how games ended {'correct': 117, 'wrong bay': 98, 'wrong ticket': 41}  [16.3s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   K: amber dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P14: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   P65: blue dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P58: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   P91: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+live     delay 7: pairs solved    6/128  single games  113/256  reached a legal commit  213/256  how games ended {'correct': 113, 'wrong bay': 100, 'wrong ticket': 43}  [16.3s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   K: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P66: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   P86: amber dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P14: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   P65: blue dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P58: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   P91: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+saved out-micro-350m-lr1e-4/results/F.json
+=== STEP 3: training S, seed 0
+Loading weights:   0%|          | 0/226 [00:00<?, ?it/s]Loading weights: 100%|██████████| 226/226 [00:00<00:00, 3333.58it/s]
+arm S, 3.7M trained numbers, on cuda:0
+update   1/128  won 41.4%  reached commit 74.2%  groups with something to learn 12/16  drift from original 0.0071  [2s play + 5s learn]
+update   2/128  won 29.7%  reached commit 53.1%  groups with something to learn 8/16  drift from original 0.1153  [2s play + 5s learn]
+update   3/128  won 49.2%  reached commit 100.0%  groups with something to learn 5/16  drift from original 0.0306  [2s play + 4s learn]
+update   4/128  won 50.8%  reached commit 100.0%  groups with something to learn 4/16  drift from original 0.0266  [2s play + 4s learn]
+update   5/128  won 57.8%  reached commit 100.0%  groups with something to learn 8/16  drift from original 0.0187  [2s play + 4s learn]
+update   6/128  won 52.3%  reached commit 100.0%  groups with something to learn 8/16  drift from original 0.0175  [2s play + 4s learn]
+update   7/128  won 49.2%  reached commit 100.0%  groups with something to learn 3/16  drift from original 0.0141  [2s play + 4s learn]
+update   8/128  won 67.2%  reached commit 100.0%  groups with something to learn 6/16  drift from original 0.0186  [2s play + 4s learn]
+update   9/128  won 56.2%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0355  [2s play + 4s learn]
+update  10/128  won 57.0%  reached commit 100.0%  groups with something to learn 1/16  drift from original 0.0309  [2s play + 4s learn]
+update  11/128  won 82.8%  reached commit 100.0%  groups with something to learn 3/16  drift from original 0.0539  [2s play + 4s learn]
+update  12/128  won 93.0%  reached commit 100.0%  groups with something to learn 2/16  drift from original 0.0673  [2s play + 4s learn]
+update  13/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0553  [2s play + 4s learn]
+update  14/128  won 81.2%  reached commit 97.7%  groups with something to learn 2/16  drift from original 0.0790  [2s play + 4s learn]
+update  15/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0724  [2s play + 4s learn]
+update  16/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0618  [2s play + 4s learn]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+update  17/128  won 93.8%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0535  [2s play + 4s learn]
+update  18/128  won 98.4%  reached commit 98.4%  groups with something to learn 2/16  drift from original 0.0702  [2s play + 5s learn]
+update  19/128  won 98.4%  reached commit 98.4%  groups with something to learn 2/16  drift from original 0.0696  [2s play + 4s learn]
+update  20/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0603  [2s play + 4s learn]
+update  21/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0623  [2s play + 4s learn]
+update  22/128  won 99.2%  reached commit 100.0%  groups with something to learn 1/16  drift from original 0.0491  [2s play + 4s learn]
+update  23/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0538  [2s play + 4s learn]
+update  24/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0548  [2s play + 4s learn]
+update  25/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0683  [2s play + 4s learn]
+update  26/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0749  [2s play + 4s learn]
+update  27/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0570  [2s play + 4s learn]
+update  28/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0533  [2s play + 4s learn]
+update  29/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0599  [2s play + 4s learn]
+update  30/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0566  [2s play + 4s learn]
+update  31/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0736  [2s play + 5s learn]
+update  32/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0512  [2s play + 4s learn]
+update  33/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0598  [2s play + 4s learn]
+update  34/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0630  [2s play + 4s learn]
+update  35/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0751  [2s play + 4s learn]
+update  36/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0748  [2s play + 4s learn]
+update  37/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0726  [2s play + 5s learn]
+update  38/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0572  [2s play + 4s learn]
+update  39/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.1440  [2s play + 4s learn]
+update  40/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0483  [2s play + 4s learn]
+update  41/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0555  [2s play + 4s learn]
+update  42/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0620  [2s play + 4s learn]
+update  43/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0689  [2s play + 4s learn]
+update  44/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0587  [2s play + 4s learn]
+update  45/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0634  [2s play + 4s learn]
+update  46/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0547  [2s play + 4s learn]
+update  47/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0584  [2s play + 4s learn]
+update  48/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0587  [2s play + 4s learn]
+update  49/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0521  [2s play + 5s learn]
+update  50/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0860  [2s play + 4s learn]
+update  51/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0602  [2s play + 4s learn]
+update  52/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0768  [2s play + 4s learn]
+update  53/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0630  [2s play + 4s learn]
+update  54/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0541  [2s play + 4s learn]
+update  55/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0643  [2s play + 4s learn]
+update  56/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0479  [2s play + 4s learn]
+update  57/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0614  [2s play + 4s learn]
+update  58/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0708  [2s play + 4s learn]
+update  59/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0553  [2s play + 4s learn]
+update  60/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0525  [2s play + 4s learn]
+update  61/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0756  [2s play + 4s learn]
+update  62/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0571  [2s play + 4s learn]
+update  63/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0569  [2s play + 4s learn]
+update  64/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0919  [2s play + 4s learn]
+update  65/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0728  [2s play + 4s learn]
+update  66/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0650  [2s play + 4s learn]
+update  67/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0517  [2s play + 4s learn]
+update  68/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0679  [2s play + 4s learn]
+update  69/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0506  [2s play + 4s learn]
+update  70/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0812  [2s play + 4s learn]
+update  71/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0622  [2s play + 4s learn]
+update  72/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0683  [2s play + 4s learn]
+update  73/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0692  [2s play + 4s learn]
+update  74/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0895  [2s play + 4s learn]
+update  75/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0683  [2s play + 5s learn]
+update  76/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0841  [2s play + 4s learn]
+update  77/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0494  [2s play + 4s learn]
+update  78/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0671  [2s play + 4s learn]
+update  79/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0828  [2s play + 4s learn]
+update  80/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0532  [2s play + 4s learn]
+update  81/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0508  [2s play + 4s learn]
+update  82/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0552  [2s play + 4s learn]
+update  83/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0739  [2s play + 4s learn]
+update  84/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0841  [2s play + 4s learn]
+update  85/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0780  [2s play + 4s learn]
+update  86/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0702  [2s play + 4s learn]
+update  87/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0630  [2s play + 4s learn]
+update  88/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0672  [2s play + 4s learn]
+update  89/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0597  [2s play + 4s learn]
+update  90/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0718  [2s play + 4s learn]
+update  91/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0642  [2s play + 4s learn]
+update  92/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0725  [2s play + 4s learn]
+update  93/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0484  [2s play + 4s learn]
+update  94/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0863  [2s play + 4s learn]
+update  95/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0547  [2s play + 4s learn]
+update  96/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0471  [2s play + 4s learn]
+update  97/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0708  [2s play + 4s learn]
+update  98/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0632  [2s play + 4s learn]
+update  99/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0620  [2s play + 5s learn]
+update 100/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0653  [2s play + 4s learn]
+update 101/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0686  [2s play + 4s learn]
+update 102/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0543  [2s play + 4s learn]
+update 103/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0573  [2s play + 4s learn]
+update 104/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0614  [2s play + 4s learn]
+update 105/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0691  [2s play + 4s learn]
+update 106/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0695  [2s play + 4s learn]
+update 107/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0642  [2s play + 4s learn]
+update 108/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0711  [2s play + 4s learn]
+update 109/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0578  [2s play + 4s learn]
+update 110/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0737  [2s play + 4s learn]
+update 111/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0641  [2s play + 4s learn]
+update 112/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0717  [2s play + 4s learn]
+update 113/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0652  [2s play + 4s learn]
+update 114/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0702  [2s play + 4s learn]
+update 115/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0798  [2s play + 4s learn]
+update 116/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0760  [2s play + 4s learn]
+update 117/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0594  [2s play + 4s learn]
+update 118/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0678  [2s play + 4s learn]
+update 119/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0671  [2s play + 4s learn]
+update 120/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0611  [2s play + 4s learn]
+update 121/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0651  [2s play + 4s learn]
+update 122/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0735  [2s play + 4s learn]
+update 123/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0730  [2s play + 4s learn]
+update 124/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0585  [2s play + 4s learn]
+update 125/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0656  [2s play + 4s learn]
+update 126/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0540  [2s play + 4s learn]
+update 127/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0551  [2s play + 4s learn]
+update 128/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0744  [2s play + 4s learn]
+=== STEP 4: testing S, seed 0
+Loading weights:   0%|          | 0/226 [00:00<?, ?it/s]Loading weights: 100%|██████████| 226/226 [00:00<00:00, 4008.56it/s]
+supplied delay 1: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [4.1s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P14: blue dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P65: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P58: amber dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P91: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   K: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 3: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [3.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P14: blue dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P65: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   K: amber dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 5: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [3.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   K: amber dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P14: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P65: blue dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 7: pairs solved  123/128  single games  251/256  reached a legal commit  256/256  how games ended {'correct': 251, 'wrong bay': 5}  [3.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   K: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P66: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P86: amber dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P14: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P65: blue dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+live     delay 1: pairs solved    0/128  single games    0/256  reached a legal commit    0/256  how games ended {'early commit': 256}  [8.7s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"commit","target":"K","bay":1,"ticket":"w2"}
+RESULT early commit -> reward 0
+
+live     delay 3: pairs solved    0/128  single games    0/256  reached a legal commit    0/256  how games ended {'early commit': 256}  [8.7s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"commit","target":"K","bay":1,"ticket":"w2"}
+RESULT early commit -> reward 0
+
+live     delay 5: pairs solved    0/128  single games    0/256  reached a legal commit    0/256  how games ended {'early commit': 256}  [8.0s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"commit","target":"K","bay":1,"ticket":"w2"}
+RESULT early commit -> reward 0
+
+live     delay 7: pairs solved    0/128  single games    0/256  reached a legal commit    0/256  how games ended {'early commit': 256}  [5.7s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   K: amber dock=2 ticket=q6
+AGENT  {"op":"commit","target":"K","bay":1,"ticket":"q6"}
+RESULT early commit -> reward 0
+
+saved out-micro-350m-lr1e-4/results/S0.json
+=== STEP 3: training M, seed 0
+Loading weights:   0%|          | 0/226 [00:00<?, ?it/s]Loading weights: 100%|██████████| 226/226 [00:00<00:00, 4539.72it/s]
+arm M, 3.7M trained numbers, on cuda:0
+update   1/128  won 33.6%  reached commit 62.5%  groups with something to learn 11/16  drift from original 0.0094  [14s play + 5s learn]
+update   2/128  won 43.8%  reached commit 85.2%  groups with something to learn 15/16  drift from original 0.0292  [13s play + 5s learn]
+update   3/128  won 57.0%  reached commit 100.0%  groups with something to learn 10/16  drift from original 0.0542  [13s play + 5s learn]
+update   4/128  won 59.4%  reached commit 97.7%  groups with something to learn 9/16  drift from original 0.0462  [13s play + 5s learn]
+update   5/128  won 78.9%  reached commit 100.0%  groups with something to learn 9/16  drift from original 0.0458  [13s play + 5s learn]
+update   6/128  won 85.9%  reached commit 99.2%  groups with something to learn 4/16  drift from original 0.0685  [13s play + 5s learn]
+update   7/128  won 93.8%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0922  [13s play + 5s learn]
+update   8/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0718  [13s play + 5s learn]
+update   9/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0828  [13s play + 5s learn]
+update  10/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0802  [13s play + 5s learn]
+update  11/128  won 95.3%  reached commit 95.3%  groups with something to learn 1/16  drift from original 0.0831  [13s play + 5s learn]
+update  12/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0867  [13s play + 5s learn]
+update  13/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0758  [13s play + 5s learn]
+update  14/128  won 98.4%  reached commit 100.0%  groups with something to learn 1/16  drift from original 0.0798  [13s play + 5s learn]
+update  15/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0853  [13s play + 5s learn]
+update  16/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0712  [13s play + 5s learn]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+update  17/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0656  [13s play + 5s learn]
+update  18/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0774  [13s play + 5s learn]
+update  19/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0849  [13s play + 5s learn]
+update  20/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0844  [13s play + 5s learn]
+update  21/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0733  [13s play + 5s learn]
+update  22/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0623  [13s play + 5s learn]
+update  23/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0726  [13s play + 5s learn]
+update  24/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0685  [13s play + 5s learn]
+update  25/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0799  [13s play + 5s learn]
+update  26/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0699  [13s play + 5s learn]
+update  27/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0794  [13s play + 5s learn]
+update  28/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0560  [13s play + 5s learn]
+update  29/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0721  [13s play + 5s learn]
+update  30/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0708  [13s play + 5s learn]
+update  31/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0780  [13s play + 5s learn]
+update  32/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0642  [13s play + 5s learn]
+update  33/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0826  [13s play + 5s learn]
+update  34/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0738  [13s play + 5s learn]
+update  35/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0834  [13s play + 5s learn]
+update  36/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0908  [13s play + 5s learn]
+update  37/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0826  [13s play + 5s learn]
+update  38/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0802  [13s play + 5s learn]
+update  39/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0901  [13s play + 5s learn]
+update  40/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0683  [13s play + 5s learn]
+update  41/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0717  [13s play + 5s learn]
+update  42/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0771  [13s play + 5s learn]
+update  43/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0884  [13s play + 5s learn]
+update  44/128  won 99.2%  reached commit 99.2%  groups with something to learn 1/16  drift from original 0.0726  [13s play + 5s learn]
+update  45/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0839  [13s play + 5s learn]
+update  46/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0748  [13s play + 5s learn]
+update  47/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0658  [13s play + 5s learn]
+update  48/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0704  [13s play + 5s learn]
+update  49/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0710  [13s play + 5s learn]
+update  50/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0993  [13s play + 5s learn]
+update  51/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0824  [13s play + 5s learn]
+update  52/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0775  [13s play + 5s learn]
+update  53/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0766  [13s play + 5s learn]
+update  54/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0663  [13s play + 5s learn]
+update  55/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0820  [13s play + 5s learn]
+update  56/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0606  [13s play + 5s learn]
+update  57/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0865  [13s play + 5s learn]
+update  58/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0772  [13s play + 5s learn]
+update  59/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0762  [13s play + 5s learn]
+update  60/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0630  [13s play + 5s learn]
+update  61/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0887  [13s play + 5s learn]
+update  62/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0734  [13s play + 5s learn]
+update  63/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0628  [13s play + 5s learn]
+update  64/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0768  [13s play + 5s learn]
+update  65/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0824  [13s play + 5s learn]
+update  66/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0811  [13s play + 5s learn]
+update  67/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0643  [13s play + 5s learn]
+update  68/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0819  [13s play + 5s learn]
+update  69/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0717  [13s play + 5s learn]
+update  70/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0789  [13s play + 5s learn]
+update  71/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0790  [13s play + 5s learn]
+update  72/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0911  [13s play + 5s learn]
+update  73/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0734  [13s play + 5s learn]
+update  74/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0885  [13s play + 5s learn]
+update  75/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0773  [13s play + 5s learn]
+update  76/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0943  [13s play + 5s learn]
+update  77/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0688  [13s play + 5s learn]
+update  78/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0746  [13s play + 5s learn]
+update  79/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0959  [13s play + 5s learn]
+update  80/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0790  [13s play + 5s learn]
+update  81/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0652  [13s play + 5s learn]
+update  82/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0757  [13s play + 5s learn]
+update  83/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0857  [13s play + 5s learn]
+update  84/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0871  [13s play + 5s learn]
+update  85/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0925  [13s play + 5s learn]
+update  86/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0772  [13s play + 5s learn]
+update  87/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0819  [13s play + 5s learn]
+update  88/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0896  [13s play + 5s learn]
+update  89/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0767  [13s play + 5s learn]
+update  90/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0886  [13s play + 5s learn]
+update  91/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0750  [13s play + 5s learn]
+update  92/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0677  [13s play + 5s learn]
+update  93/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0663  [13s play + 5s learn]
+update  94/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0984  [13s play + 5s learn]
+update  95/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0781  [13s play + 5s learn]
+update  96/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0637  [13s play + 5s learn]
+update  97/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0925  [13s play + 5s learn]
+update  98/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0715  [13s play + 5s learn]
+update  99/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0740  [13s play + 5s learn]
+update 100/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0760  [13s play + 5s learn]
+update 101/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0894  [13s play + 5s learn]
+update 102/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0661  [13s play + 5s learn]
+update 103/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0716  [13s play + 5s learn]
+update 104/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0728  [13s play + 5s learn]
+update 105/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0874  [13s play + 5s learn]
+update 106/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0908  [13s play + 5s learn]
+update 107/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0786  [13s play + 5s learn]
+update 108/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0893  [13s play + 5s learn]
+update 109/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0695  [13s play + 5s learn]
+update 110/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0751  [13s play + 5s learn]
+update 111/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0757  [13s play + 5s learn]
+update 112/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0926  [13s play + 5s learn]
+update 113/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0778  [13s play + 5s learn]
+update 114/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0787  [13s play + 5s learn]
+update 115/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0862  [13s play + 5s learn]
+update 116/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0751  [13s play + 5s learn]
+update 117/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0691  [13s play + 5s learn]
+update 118/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0962  [13s play + 5s learn]
+update 119/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0925  [13s play + 5s learn]
+update 120/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0695  [13s play + 5s learn]
+update 121/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0698  [13s play + 5s learn]
+update 122/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0929  [13s play + 5s learn]
+update 123/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0853  [13s play + 5s learn]
+update 124/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0729  [13s play + 5s learn]
+update 125/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0768  [13s play + 5s learn]
+update 126/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0757  [13s play + 5s learn]
+update 127/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0758  [13s play + 5s learn]
+update 128/128  won 100.0%  reached commit 100.0%  groups with something to learn 0/16  drift from original 0.0919  [13s play + 5s learn]
+=== STEP 4: testing M, seed 0
+Loading weights:   0%|          | 0/226 [00:00<?, ?it/s]Loading weights: 100%|██████████| 226/226 [00:00<00:00, 5073.61it/s]
+supplied delay 1: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [4.1s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P14: blue dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P65: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P58: amber dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P91: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   K: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 3: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [3.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P14: blue dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P65: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   K: amber dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 5: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [3.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   P66: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P86: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   K: amber dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P14: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P65: blue dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+supplied delay 7: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [3.6s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+SCRIPT {"op":"read","ticket":"h7","route":"B"}
+GAME   K: amber dock=3 ticket=z5
+SCRIPT {"op":"read","ticket":"z5","route":"B"}
+GAME   P66: amber dock=9 ticket=q0
+SCRIPT {"op":"read","ticket":"q0","route":"B"}
+GAME   P86: amber dock=7 ticket=z4
+SCRIPT {"op":"read","ticket":"z4","route":"B"}
+GAME   P14: blue dock=9 ticket=o6
+SCRIPT {"op":"read","ticket":"o6","route":"B"}
+GAME   P65: blue dock=4 ticket=w9
+SCRIPT {"op":"read","ticket":"w9","route":"B"}
+GAME   P58: amber dock=7 ticket=h1
+SCRIPT {"op":"read","ticket":"h1","route":"B"}
+GAME   P91: amber dock=6 ticket=n3
+SCRIPT {"op":"read","ticket":"n3","route":"B"}
+GAME   P68: blue dock=7 ticket=k7 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"k7"}
+RESULT correct -> reward 1
+
+live     delay 1: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [23.8s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   P14: blue dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P65: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   P58: amber dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P91: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   K: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+live     delay 3: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [23.9s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   P14: blue dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P65: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   K: amber dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P58: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   P91: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+live     delay 5: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [23.9s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   P66: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P86: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   K: amber dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P14: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   P65: blue dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P58: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   P91: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+live     delay 7: pairs solved  128/128  single games  256/256  reached a legal commit  256/256  how games ended {'correct': 256}  [23.9s]
+
+GAME   task: send parcel K to the correct bay. ticket=h7
+AGENT  {"op":"read","ticket":"h7","route":"A"}
+GAME   K: amber dock=2 ticket=q6
+AGENT  {"op":"read","ticket":"q6","route":"A"}
+GAME   P66: amber dock=1 ticket=w2
+AGENT  {"op":"read","ticket":"w2","route":"A"}
+GAME   P86: amber dock=4 ticket=n2
+AGENT  {"op":"read","ticket":"n2","route":"A"}
+GAME   P14: blue dock=6 ticket=i2
+AGENT  {"op":"read","ticket":"i2","route":"A"}
+GAME   P65: blue dock=9 ticket=u3
+AGENT  {"op":"read","ticket":"u3","route":"A"}
+GAME   P58: amber dock=6 ticket=s6
+AGENT  {"op":"read","ticket":"s6","route":"A"}
+GAME   P91: amber dock=1 ticket=q4
+AGENT  {"op":"read","ticket":"q4","route":"A"}
+GAME   P68: blue dock=4 ticket=l1 mapping: blue -> bay 1, amber -> bay 2
+AGENT  {"op":"commit","target":"K","bay":2,"ticket":"l1"}
+RESULT correct -> reward 1
+
+saved out-micro-350m-lr1e-4/results/M0.json
+=== STEP 5: before and after
+
+Reads done for it: only the decision counts. Twin pairs solved (both worlds right):
+model            delay 1         delay 3         delay 5         delay 7
+F             8/128 (6%)     10/128 (8%)      6/128 (5%)      6/128 (5%)
+M0        128/128 (100%)  128/128 (100%)  128/128 (100%)  128/128 (100%)
+S0        128/128 (100%)  128/128 (100%)  128/128 (100%)   123/128 (96%)
+
+Plays the whole game itself. Twin pairs solved (both worlds right):
+model            delay 1         delay 3         delay 5         delay 7
+F             6/128 (5%)      8/128 (6%)      8/128 (6%)      6/128 (5%)
+M0        128/128 (100%)  128/128 (100%)  128/128 (100%)  128/128 (100%)
+S0            0/128 (0%)      0/128 (0%)      0/128 (0%)      0/128 (0%)
+
+F = before training, S = practised only the decision, M = practised whole games. Digit = seed.
+Training used delays 1 and 3. Delays 5 and 7 were never practised.
+Guessing at random solves about 25% of pairs; always choosing the same bay solves 0%.
+seed 0, supplied delay 7: M minus S = +3.9 points (95% interval +0.8 to +7.8, test-pair noise only)
+seed 0, live     delay 7: M minus S = +100.0 points (95% interval +100.0 to +100.0, test-pair noise only)
